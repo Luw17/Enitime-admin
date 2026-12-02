@@ -38,7 +38,7 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ message: 'Status inválido. Escolha entre Pendente, Enviado, Concluído ou Cancelado.' }, { status: 400 })
   }
 
-  const baseUrl = process.env.API_BASE_URL?.replace(/\/+$/, '')
+  const baseUrl = (process.env.API_BASE_URL || process.env.N8N_WEBHOOK_BASE_URL)?.replace(/\/+$/, '')
   if (!baseUrl) return NextResponse.json({ message: 'O endpoint de pedidos não está configurado.' }, { status: 500 })
 
   try {

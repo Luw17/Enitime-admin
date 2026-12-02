@@ -37,7 +37,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export async function fetchSellerOrders(id: string, token?: string): Promise<OrderListResult> {
-  const baseUrl = process.env.API_BASE_URL?.replace(/\/+$/, '')
+  const baseUrl = (process.env.API_BASE_URL || process.env.N8N_WEBHOOK_BASE_URL)?.replace(/\/+$/, '')
   if (!baseUrl) return { orders: [], error: 'O endpoint de pedidos não está configurado.' }
   if (!token) return { orders: [], error: 'Sua sessão não possui token de autenticação.' }
 
