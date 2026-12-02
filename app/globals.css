@@ -348,6 +348,12 @@ tr:last-child td { border-bottom: 0; }
 .icon-action-button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 6px; color: var(--foreground); text-decoration: none; }
 .icon-action-button:hover { border-color: var(--accent); background: var(--muted); }
 .icon-action-button:disabled { cursor: not-allowed; opacity: .45; }
+.order-status-badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--muted); color: var(--foreground); padding: 3px 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.order-status-badge--pendente { background: rgba(234,179,8,0.16); color: #854d0e; }
+.order-status-badge--enviado { background: rgba(59,130,246,0.14); color: #1d4ed8; }
+.order-status-badge--concluido { background: rgba(76,157,114,0.16); color: #216e43; }
+.order-status-badge--cancelado { background: rgba(180,35,24,0.12); color: #b42318; }
+.orders-feedback { margin: 0; border-bottom: 1px solid var(--border); background: rgba(76,157,114,0.1); color: #216e43; padding: 12px 24px; font-size: 12px; font-weight: 500; }
 .bulk-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
 .bulk-toolbar__actions { display: flex; flex-wrap: wrap; gap: 9px; }
 .bulk-toolbar__actions .refresh-button, .bulk-toolbar__actions .create-user-button { display: inline-flex; align-items: center; gap: 7px; }

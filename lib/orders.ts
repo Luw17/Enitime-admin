@@ -1,5 +1,32 @@
 export type OrderRecord = Record<string, unknown>
 
+export const ORDER_STATUS_OPTIONS = [
+  { value: 'pendente', label: 'Pendente' },
+  { value: 'enviado', label: 'Enviado' },
+  { value: 'concluido', label: 'Concluído' },
+  { value: 'cancelado', label: 'Cancelado' },
+] as const
+
+export type OrderStatus = (typeof ORDER_STATUS_OPTIONS)[number]['value']
+
+const ORDER_STATUS_LABELS: Record<string, string> = {
+  pendente: 'Pendente',
+  enviado: 'Enviado',
+  concluido: 'Concluído',
+  cancelado: 'Cancelado',
+  atendido: 'Atendido',
+}
+
+export function isOrderStatus(value: unknown): value is OrderStatus {
+  return typeof value === 'string' && ORDER_STATUS_OPTIONS.some((option) => option.value === value)
+}
+
+export function getOrderStatusLabel(value: unknown): string {
+  if (typeof value !== 'string' || !value.trim()) return 'Não informado'
+  const normalized = value.trim().toLowerCase()
+  return ORDER_STATUS_LABELS[normalized] ?? value.trim()
+}
+
 export type OrderListResult = {
   orders: OrderRecord[]
   error: string
@@ -10,7 +37,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export async function fetchSellerOrders(id: string, token?: string): Promise<OrderListResult> {
-  const baseUrl = process.env.N8N_WEBHOOK_BASE_URL?.replace(/\/+$/, '')
+  const baseUrl = process.env.API_BASE_URL?.replace(/\/+$/, '')
   if (!baseUrl) return { orders: [], error: 'O endpoint de pedidos não está configurado.' }
   if (!token) return { orders: [], error: 'Sua sessão não possui token de autenticação.' }
 
